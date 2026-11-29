@@ -8,7 +8,8 @@ COPY package.json package-lock.json ./
 RUN npm install --no-audit --no-fund
 COPY . .
 ENV NEXT_TELEMETRY_DISABLED=1 NODE_OPTIONS=--max-old-space-size=1536
-RUN npm run build
+# Standalone copies .env* into its output; secrets reach the runtime via env_file instead.
+RUN npm run build && rm -f .next/standalone/.env*
 
 FROM node:22-slim
 WORKDIR /app
