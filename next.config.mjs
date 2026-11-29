@@ -1,5 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Self-hosted on a VPS via Docker (see Dockerfile) — standalone
+  // bundles only the node_modules the server actually needs.
+  output: "standalone",
   async redirects() {
     return [{ source: "/shreni/indore", destination: "/shreni/madhya-pradesh", permanent: true }];
   },

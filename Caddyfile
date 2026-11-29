@@ -1,0 +1,15 @@
+# Caddy fetches and renews HTTPS certificates automatically once DNS points here.
+www.janshaktiujala.in {
+	encode zstd gzip
+	reverse_proxy app:3000
+}
+
+janshaktiujala.in {
+	redir https://www.janshaktiujala.in{uri} permanent
+}
+
+# Plain-HTTP access by server IP, for testing before the DNS switch.
+# ponytail: harmless to keep — every page's canonical points at www.
+:80 {
+	reverse_proxy app:3000
+}

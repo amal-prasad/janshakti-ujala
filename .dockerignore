@@ -1,0 +1,10 @@
+node_modules
+.next
+.git
+graphify-out
+docs
+*.png
+*.jpeg
+*.mp4
+*.pdf
+.env.local
