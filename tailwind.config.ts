@@ -19,15 +19,15 @@ const config: Config = {
         saffron: "var(--saffron)",
       },
       fontFamily: {
-        // All three resolve to the one Halant face declared in layout.tsx. Kept as
+        // All three resolve to the one Noto Sans Devanagari face declared in layout.tsx. Kept as
         // three names so existing font-display / font-body / font-hind classes still
         // read as intent; they no longer cost three font declarations.
-        display: ["var(--font-display)", "serif"],
-        body: ["var(--font-display)", "serif"],
-        hind: ["var(--font-display)", "serif"],
+        display: ["var(--font-display)", "sans-serif"],
+        body: ["var(--font-display)", "sans-serif"],
+        hind: ["var(--font-display)", "sans-serif"],
       },
       maxWidth: {
-        container: "1200px",
+        container: "1440px",
       },
       zIndex: {
         dropdown: "20",

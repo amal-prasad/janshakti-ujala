@@ -42,8 +42,6 @@ export function HeroCarousel({ articles }: { articles: ArticleCard[] }) {
   if (n === 0) return null;
   if (n === 1) return <HeroCard article={articles[0]} />;
 
-  const btn =
-    "flex h-9 w-9 items-center justify-center border border-border bg-surface text-text hover:text-primary";
 
   return (
     <section
@@ -76,10 +74,7 @@ export function HeroCarousel({ articles }: { articles: ArticleCard[] }) {
           </div>
         ))}
       </div>
-      <div className="mt-4 flex items-center gap-3">
-        <button type="button" className={btn} aria-label="पिछली खबर" onClick={() => goTo(index - 1)}>
-          ‹
-        </button>
+      <div className="mt-4 flex items-center">
         <div className="flex items-center gap-2">
           {articles.map((a, i) => (
             <button
@@ -92,9 +87,6 @@ export function HeroCarousel({ articles }: { articles: ArticleCard[] }) {
             />
           ))}
         </div>
-        <button type="button" className={btn} aria-label="अगली खबर" onClick={() => goTo(index + 1)}>
-          ›
-        </button>
       </div>
     </section>
   );

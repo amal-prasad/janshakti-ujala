@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Halant } from "next/font/google";
+import { Noto_Sans_Devanagari } from "next/font/google";
 import "./globals.css";
 import { siteConfig, MAINTENANCE } from "@/lib/siteConfig";
 import { Topbar } from "@/components/layout/Topbar";
@@ -15,14 +15,14 @@ import Script from "next/script";
 // must go back to saying no analytics is used.
 const GA_ID = "G-SP7S9C2CM1";
 
-// Halant site-wide: display, body and hind Tailwind families all resolve to this one
+// Noto Sans Devanagari site-wide: display, body and hind Tailwind families all resolve to this one
 // family, so it is declared ONCE. Three identical next/font calls used to emit three
 // CSS variables for the same face; Tailwind now points all three at --font-display.
 // Weights are limited to the three the codebase actually uses — font-normal (400),
 // font-semibold (600) and font-bold (700). Loading 300 and 500 as well meant ten
 // preloaded woff2 files (~235 kB) on every page, and Devanagari faces are ~39 kB each
 // (SEO audit, issue F37).
-const halant = Halant({
+const notoSans = Noto_Sans_Devanagari({
   subsets: ["devanagari", "latin"],
   weight: ["400", "600", "700"],
   variable: "--font-display",
@@ -77,7 +77,7 @@ export default async function RootLayout({
   const maintenance = MAINTENANCE && headers().get("x-maintenance") === "1";
 
   return (
-    <html lang="hi" className={`${halant.variable}`}>
+    <html lang="hi" className={`${notoSans.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: noFlashScript }} />
       </head>
